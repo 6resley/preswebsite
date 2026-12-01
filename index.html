@@ -808,49 +808,52 @@
   .about-copy p strong{color:var(--ink);font-weight:600;}
   .about-copy .signoff{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-top:30px;}
 
-  /* ---------- ABOUT: frosted dossier (see the dossier script) ---------- */
-  .dossier-wrap{margin-top:110px;}
-  .dossier-wrap .skills-label{margin:0 0 6px;}
-  .ffl-root{--ffl-tint:#c8ff50;--ffl-paper:#f3f5ef;position:relative;overflow:hidden;width:100%;height:min(88svh,820px);min-height:560px;color:var(--ink);isolation:isolate;-webkit-tap-highlight-color:transparent;}
+  /* ---------- CONTACT: "how I work" file (see its script); the original frosted-teal plastic ---------- */
+  .process-wrap{margin-top:40px;}
+  .process-wrap .skills-label{margin:0 0 6px;}
+  .ffl-root{--ffl-tint:#62c8d4;--ffl-paper:#f3f7f9;position:relative;overflow:hidden;width:100%;height:min(88svh,820px);min-height:560px;color:var(--ink);isolation:isolate;-webkit-tap-highlight-color:transparent;}
   @media(max-width:700px){.ffl-root{height:640px;min-height:0;}}
   .ffl-root img{max-width:none;}
-  .ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 9%,transparent),transparent 72%);}
+  .ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 13%,transparent),transparent 72%);}
   .ffl-rig{position:absolute;inset:0;perspective:1900px;}
   .ffl-shell{position:absolute;left:0;top:0;perspective:2600px;cursor:pointer;outline:none;}
   .ffl-shell:focus-visible .ffl-cover{box-shadow:0 0 0 2px var(--ffl-tint);}
-  .ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 30%,#06222b),#082a35 34%,#061d27 70%,color-mix(in srgb,var(--ffl-tint) 34%,#06222b));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 40%,transparent),0 40px 80px -30px rgba(0,0,0,.8);}
-  .ffl-tab{position:absolute;z-index:1;left:100%;top:52%;width:3.6%;height:25%;margin-left:-1px;border-radius:0 7px 7px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 55%,#06222b),color-mix(in srgb,var(--ffl-tint) 30%,#06222b));box-shadow:inset -1px 0 0 color-mix(in srgb,var(--ffl-tint) 70%,#fff);}
-  .ffl-paper{position:absolute;z-index:1;border-radius:2px;background:linear-gradient(180deg,#e6ebe2,#d6ddd2);box-shadow:0 0 0 1px rgba(10,40,50,.12),0 6px 16px -8px rgba(0,0,0,.5);}
+  .ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 46%,#06222b),#082a35 34%,#061d27 70%,color-mix(in srgb,var(--ffl-tint) 52%,#06222b));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 46%,transparent),0 40px 80px -30px rgba(0,0,0,.8);}
+  .ffl-tab{position:absolute;z-index:1;left:100%;top:52%;width:3.6%;height:25%;margin-left:-1px;border-radius:0 7px 7px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 62%,#06222b),color-mix(in srgb,var(--ffl-tint) 36%,#06222b));box-shadow:inset -1px 0 0 color-mix(in srgb,var(--ffl-tint) 70%,#fff);}
+  .ffl-paper{position:absolute;z-index:1;border-radius:2px;background:linear-gradient(180deg,#e2ebef,#d3dfe5);box-shadow:0 0 0 1px rgba(10,40,50,.12),0 6px 16px -8px rgba(0,0,0,.5);}
   .ffl-ruled::after{content:'';position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(30,70,84,.11) 3.2% 3.5%);}
-  .ffl-sheet{position:absolute;left:0;top:0;z-index:2;appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;text-align:left;cursor:pointer;display:block;}
-  .ffl-sheet:focus-visible{outline:2px solid var(--ffl-tint);outline-offset:4px;}
+  .ffl-sheet{position:absolute;left:0;top:0;z-index:2;cursor:default;}
   .ffl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--ffl-m);background:var(--ffl-paper);border-radius:2px;box-shadow:0 0 0 1px rgba(10,40,50,.16),0 10px 24px -10px rgba(0,0,0,.62);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s;}
-  .ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#0c2a33;display:block;}
-  .ffl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  /* the top of each sheet: big step number and an icon on frosted teal, where the lookbook had a photo */
+  .ffl-panel{position:relative;flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--ffl-m) * 1.4);
+    background:radial-gradient(80% 70% at 30% 20%,color-mix(in srgb,var(--ffl-tint) 34%,#0c2a33),#0c2a33 70%),#0c2a33;}
+  .ffl-panel::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 11px,rgba(223,243,246,.05) 11px 12px);pointer-events:none;}
+  .ffl-num{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:calc(var(--ffl-c) * 4.6);line-height:.85;letter-spacing:-.04em;color:#f1fbfc;}
+  .ffl-icon{align-self:flex-end;width:calc(var(--ffl-c) * 2.6);height:calc(var(--ffl-c) * 2.6);fill:none;stroke:var(--ffl-tint);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
   .ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding-top:var(--ffl-m);color:#10242b;font-size:var(--ffl-c);line-height:1.25;}
   .ffl-name{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ffl-code{font-family:'Space Mono',monospace;font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:#5d7077;white-space:nowrap;}
-  .ffl-det{grid-column:1 / -1;font-size:.86em;color:#5d7077;white-space:nowrap;}
+  .ffl-det{grid-column:1 / -1;font-size:.9em;line-height:1.4;color:#41565d;margin-top:2px;}
   .ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(10,40,50,.14),0 26px 44px -14px rgba(0,0,0,.7);}
   .ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;
-    background:linear-gradient(90deg,color-mix(in srgb,var(--ffl-tint) 22%,transparent),transparent 9%,transparent 93%,color-mix(in srgb,var(--ffl-tint) 18%,transparent)),
-      linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 34%,rgba(8,44,56,.5)),rgba(7,42,54,.93) 18%,rgba(4,24,36,.97) 56%,rgba(5,36,48,.93) 80%,color-mix(in srgb,var(--ffl-tint) 40%,rgba(5,34,45,.7)));
+    background:linear-gradient(90deg,color-mix(in srgb,var(--ffl-tint) 30%,transparent),transparent 9%,transparent 93%,color-mix(in srgb,var(--ffl-tint) 26%,transparent)),
+      linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 50%,rgba(8,44,56,.5)),rgba(7,42,54,.93) 18%,rgba(4,24,36,.97) 56%,rgba(5,36,48,.93) 80%,color-mix(in srgb,var(--ffl-tint) 60%,rgba(5,34,45,.7)));
     -webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 55%,transparent),inset 0 0 46px color-mix(in srgb,var(--ffl-tint) 14%,transparent);}
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 62%,transparent),inset 0 0 46px color-mix(in srgb,var(--ffl-tint) 20%,transparent);}
   .ffl-cover::before{content:'';position:absolute;inset:0;border-radius:inherit;background-image:var(--grain-img);background-size:120px 120px;opacity:.16;mix-blend-mode:overlay;pointer-events:none;}
-  .ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(240,255,220,var(--ffl-fl,0)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx,50%) var(--ffl-ly,38%),rgba(236,255,214,.22),rgba(236,255,214,.05) 46%,transparent 70%);}
+  .ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(226,252,255,var(--ffl-fl,0)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx,50%) var(--ffl-ly,38%),rgba(214,250,255,.26),rgba(214,250,255,.06) 46%,transparent 70%);}
   .ffl-face{position:absolute;inset:0;}
-  .ffl-head{position:absolute;left:13.5%;top:30.5%;display:grid;row-gap:.9em;font-family:'Space Mono',monospace;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(236,226,212,.86);}
+  .ffl-head{position:absolute;left:13.5%;top:30.5%;display:grid;row-gap:.9em;font-family:'Space Mono',monospace;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(223,243,246,.86);}
   .ffl-head p{margin:0;}
-  .ffl-head .ffl-title{margin:0 0 .25em;font-family:'Inter Tight',sans-serif;font-size:var(--ffl-t);font-weight:800;letter-spacing:.2em;color:#c8ff50;}
+  .ffl-head .ffl-title{margin:0 0 .25em;font-family:'Inter Tight',sans-serif;font-size:var(--ffl-t);font-weight:800;letter-spacing:.2em;color:#f1fbfc;}
   .ffl-foot{position:absolute;left:13.5%;right:8%;bottom:4.2%;display:flex;align-items:center;justify-content:space-between;gap:6%;}
-  .ffl-foot p{margin:0;flex:none;font-family:'Space Mono',monospace;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(236,226,212,.75);}
+  .ffl-foot p{margin:0;flex:none;font-family:'Space Mono',monospace;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(223,243,246,.8);}
   .ffl-mark{flex:0 1 54%;min-width:0;height:auto;display:block;overflow:visible;}
-  .ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(248,252,240,.92),rgba(214,236,196,.62) 30%,rgba(244,250,236,.74) 34%,rgba(190,224,160,.5) 63%,rgba(238,248,226,.6) 67%,rgba(160,206,120,.36));box-shadow:inset 1px 0 0 rgba(252,254,248,.8),-10px 0 26px -12px rgba(210,240,180,.35);}
+  .ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(246,252,252,.92),rgba(196,232,236,.62) 30%,rgba(238,249,250,.74) 34%,rgba(160,216,223,.5) 63%,rgba(230,247,249,.6) 67%,rgba(120,196,206,.36));box-shadow:inset 1px 0 0 rgba(250,254,254,.8),-10px 0 26px -12px rgba(190,236,241,.4);}
   .ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));}
   .ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));}
-  .ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.9em;padding:0 14px;border:0;background:none;cursor:pointer;color:var(--ink-soft);opacity:.75;font-family:'Space Mono',monospace;font-size:10px;line-height:1;letter-spacing:.3em;text-transform:uppercase;border-radius:999px;transition:opacity .25s,color .25s;}
-  .ffl-hint:hover{opacity:1;color:#c8ff50;}
+  .ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.9em;padding:0 14px;border:0;background:none;cursor:pointer;color:rgba(223,243,246,.62);font-family:'Space Mono',monospace;font-size:10px;line-height:1;letter-spacing:.3em;text-transform:uppercase;border-radius:999px;transition:color .25s;}
+  .ffl-hint:hover{color:#f1fbfc;}
   .ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-tint);box-shadow:0 0 10px var(--ffl-tint);}
   @media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none;}.ffl-open .ffl-sheet:hover .ffl-in{transform:none;}}
 
@@ -1196,12 +1199,6 @@ I believe good design isn't just about looking great—it's about making people 
       </div>
     </div>
 
-    <!-- dossier: a frosted file of selected work, built by the dossier script -->
-    <div class="dossier-wrap">
-      <p class="skills-label mono">On file</p>
-      <div class="ffl-root" id="dossier"></div>
-    </div>
-
     <!-- stats: big figures with a corner mark, no grid lines -->
     <div class="stats">
       <div class="stat"><i class="stat-corner" aria-hidden="true"></i><div class="stat-num" data-to="100">100<span>K</span><span class="lime">+</span></div><p>Impressions generated by my work.</p></div>
@@ -1290,6 +1287,12 @@ I believe good design isn't just about looking great—it's about making people 
         <h2>Have a <em class="lime">vision</em>? Let’s bring it to <em class="lime">life</em>.</h2>
       </div>
       <div class="spec spec-head" aria-hidden="true"><b>Transmit</b><span>Fill out the form or email directly</span><span>hello.presjackson@gmail.com</span><span>Tell me what you are building</span><span>Sketches welcome</span></div>
+    </div>
+
+    <!-- how I work: a frosted file of the four process steps, built by its script -->
+    <div class="process-wrap">
+      <p class="skills-label mono">How I work</p>
+      <div class="ffl-root" id="processFile"></div>
     </div>
 
     <div class="contact-grid" style="margin-top:56px;">
@@ -3179,23 +3182,26 @@ function createMorphGallery(root, { duration = 1500, noiseScale = 3.5, edge = 0.
 })();
 </script>
 <script>
-/* ---------- about: frosted dossier ----------
+/* ---------- contact: "how I work" file ----------
    A frosted plastic file on the table (plain-JS port of the Frosted Folder Lookbook). It turns toward
-   the pointer and a sheen crosses the plastic; hovering lifts the prints inside. Opening pulls the binder
-   clip off, swings the cover round its spine and slides four prints out; each print opens its project.
-   DOSSIER_SHEETS points at project images already on the page, so it adds no image bytes. */
-const DOSSIER_SHEETS = [
-  { project: 'northline-coffee-co', idx: 2, code: 'Merch', title: 'Solo Tour Merch', detail: 'John Mayer', pos: '50% 30%' },
-  { project: 'basin-studio-reel-kit', idx: 0, code: 'Posters', title: 'Gig Posters', detail: 'Joe Roy Jackson', pos: '50% 40%' },
-  { project: 'field-notes-quarterly', idx: 6, code: 'Ads', title: 'G FUEL Campaign', detail: 'Product ads', pos: '50% 50%' },
-  { project: 'ledger-budgeting-app', idx: 4, code: 'Web', title: 'Guitar Site', detail: 'Joe Roy Jackson', pos: '50% 0%' },
+   the pointer and a sheen crosses the plastic; hovering lifts the sheets inside. Opening pulls the binder
+   clip off, swings the cover round its spine and slides out one sheet per step of the process.
+   Edit the steps here; `icon` is a 24x24 stroke path. */
+const PROCESS_STEPS = [
+  { title: 'Brief', detail: "Tell me what you're making, who it's for and when you need it.",
+    icon: 'M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M8.5 11.5h7M8.5 15h4.5' },
+  { title: 'Concepts', detail: 'I sketch a few directions and we pick the strongest one.',
+    icon: 'm14 4 6 6L10 20H4v-6zM12 6l6 6' },
+  { title: 'Design', detail: 'I build it out and refine it with your feedback.',
+    icon: 'M12 3.5 20.5 8 12 12.5 3.5 8zM3.5 12 12 16.5 20.5 12M3.5 16 12 20.5 20.5 16' },
+  { title: 'Delivery', detail: 'Final files in the formats you need, ready to use.',
+    icon: 'M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 16.5v4h15v-4' },
 ];
 (function(){
-  const root = document.getElementById('dossier');
+  const root = document.getElementById('processFile');
   if(!root) return;
-  const list = DOSSIER_SHEETS.filter(s => (DEFAULT_IMAGES[s.project] || [])[s.idx]).slice(0, 4);
+  const list = PROCESS_STEPS.slice(0, 4);
   const n = list.length;
-  if(!n) return;
 
   // #region geometry: a flat lay seen from above; step() advances the springs, pose() turns them into positions
   const ASPECT = 0.75, SPINE = 0.07, HINT_H = 26, PRINT_RATIO = 1.36;
@@ -3319,22 +3325,23 @@ const DOSSIER_SHEETS = [
   root.innerHTML = `
     <div class="ffl-glow" aria-hidden="true"></div>
     <div class="ffl-rig" style="visibility:hidden">
-      <div class="ffl-shell" role="button" tabindex="0" aria-label="Open my file">
+      <div class="ffl-shell" role="button" tabindex="0" aria-label="Open how I work">
         <div class="ffl-back" aria-hidden="true"></div>
         <div class="ffl-tab" aria-hidden="true"></div>
         ${PAPER.map((k, i) => `<div class="ffl-paper${i === PAPER.length - 1 ? ' ffl-ruled' : ''}" aria-hidden="true" style="left:${((0.5 + k.dx - k.w / 2) * 100).toFixed(2)}%;top:${((0.5 + k.dy - k.h / 2) * 100).toFixed(2)}%;width:${(k.w * 100).toFixed(2)}%;height:${(k.h * 100).toFixed(2)}%;transform:rotate(${k.r}deg)"></div>`).join('')}
-        ${list.map((s, i) => `<button type="button" class="ffl-sheet" data-i="${i}" tabindex="-1" aria-hidden="true" aria-label="Open ${esc(s.title)}">
-          <span class="ffl-in"><span class="ffl-photo"><img src="${DEFAULT_IMAGES[s.project][s.idx]}" alt="" decoding="async" draggable="false" style="object-position:${s.pos || '50% 50%'}"></span>
-          <span class="ffl-cap"><span class="ffl-name">${esc(s.title)}</span><span class="ffl-code">${esc(s.code || '')}</span>${s.detail ? `<span class="ffl-det">${esc(s.detail)}</span>` : ''}</span></span>
-        </button>`).join('')}
+        ${list.map((s, i) => `<div class="ffl-sheet" role="group" aria-hidden="true" aria-label="Step ${i + 1}: ${esc(s.title)}">
+          <div class="ffl-in"><div class="ffl-panel"><span class="ffl-num">0${i + 1}</span>
+            <svg class="ffl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.icon}"/></svg></div>
+          <div class="ffl-cap"><span class="ffl-name">${esc(s.title)}</span><span class="ffl-code">Step 0${i + 1}</span><span class="ffl-det">${esc(s.detail)}</span></div></div>
+        </div>`).join('')}
         <div class="ffl-cover" style="left:${SPINE * 100}%;transform-origin:0 50%">
           <div class="ffl-sheen" aria-hidden="true"></div>
           <div class="ffl-face" aria-hidden="true">
-            <div class="ffl-head"><p class="ffl-title">File: PJ</p><p>Presley Jackson</p><p>Designer · Art director</p></div>
-            <div class="ffl-foot"><p>Handle with care</p>
+            <div class="ffl-head"><p class="ffl-title">How I work</p><p>Brief to delivery</p><p>Four steps · one designer</p></div>
+            <div class="ffl-foot"><p>Start to finish</p>
               <svg class="ffl-mark" viewBox="0 0 300 84">
                 <defs>
-                  <linearGradient id="fflChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#b9c7b0"/><stop offset=".56" stop-color="#fbfff4"/><stop offset="1" stop-color="#8fa087"/></linearGradient>
+                  <linearGradient id="fflChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#a9c3ca"/><stop offset=".56" stop-color="#f4fdff"/><stop offset="1" stop-color="#7fa3ad"/></linearGradient>
                   <filter id="fflLiquid" x="-8%" y="-30%" width="116%" height="160%" color-interpolation-filters="sRGB">
                     <feTurbulence type="fractalNoise" baseFrequency="0.016 0.03" numOctaves="2" seed="4" result="n"/>
                     <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -3370,7 +3377,7 @@ const DOSSIER_SHEETS = [
         </svg>
       </div>
     </div>
-    <button type="button" class="ffl-hint" aria-expanded="false"><i aria-hidden="true"></i><span>Open my file</span></button>`;
+    <button type="button" class="ffl-hint" aria-expanded="false"><i aria-hidden="true"></i><span>Open the process</span></button>`;
 
   const rig = root.querySelector('.ffl-rig'), shell = root.querySelector('.ffl-shell'), cover = root.querySelector('.ffl-cover');
   const face = root.querySelector('.ffl-face'), tab = root.querySelector('.ffl-tab'), bclip = root.querySelector('.ffl-bclip');
@@ -3464,9 +3471,9 @@ const DOSSIER_SHEETS = [
     if(to) s.hover = 0;
     root.classList.toggle('ffl-open', to);
     hint.setAttribute('aria-expanded', String(to));
-    hintLabel.textContent = to ? 'Close my file' : 'Open my file';
-    shell.setAttribute('aria-label', to ? 'Close my file' : 'Open my file');
-    sheets.forEach(el => { el.tabIndex = to ? 0 : -1; el.setAttribute('aria-hidden', String(!to)); });
+    hintLabel.textContent = to ? 'Close the process' : 'Open the process';
+    shell.setAttribute('aria-label', to ? 'Close how I work' : 'Open how I work');
+    sheets.forEach(el => el.setAttribute('aria-hidden', String(!to)));
     kick();
   }
 
@@ -3482,14 +3489,8 @@ const DOSSIER_SHEETS = [
   shell.addEventListener('click', () => toggle());
   shell.addEventListener('keydown', e => { if(e.target === shell && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); toggle(); } });
   hint.addEventListener('click', () => toggle());
-  // an open print opens its project in the gallery popup
-  sheets.forEach(el => el.addEventListener('click', e => {
-    if(!s.open) return;
-    e.stopPropagation();
-    const d = list[+el.dataset.i];
-    const row = document.querySelector(`.work-row[data-project="${d.project}"]`);
-    if(row) openModal(row, d.idx);
-  }));
+  // clicks on an open sheet stay on the sheet (only the folder itself closes the file)
+  sheets.forEach(el => el.addEventListener('click', e => { if(s.open) e.stopPropagation(); }));
   // Escape closes it, unless the project popup is the thing on top
   // (capture on window, so this runs before the popup's own Escape handler closes it)
   window.addEventListener('keydown', e => {
