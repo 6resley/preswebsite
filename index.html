@@ -811,7 +811,7 @@
   /* ---------- CONTACT: "how I work" file (see its script); the original frosted-teal plastic ---------- */
   .process-wrap{margin-top:40px;}
   .process-wrap .skills-label{margin:0 0 6px;}
-  .ffl-root{--ffl-tint:#62c8d4;--ffl-paper:#f3f7f9;position:relative;overflow:hidden;width:100%;height:min(88svh,820px);min-height:560px;color:var(--ink);isolation:isolate;-webkit-tap-highlight-color:transparent;}
+  .ffl-root{--ffl-tint:#62c8d4;--ffl-paper:#f3f7f9;position:relative;overflow:hidden;width:100%;height:min(74svh,680px);min-height:540px;color:var(--ink);isolation:isolate;-webkit-tap-highlight-color:transparent;}
   @media(max-width:700px){.ffl-root{height:640px;min-height:0;}}
   .ffl-root img{max-width:none;}
   .ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 13%,transparent),transparent 72%);}
@@ -855,6 +855,16 @@
   .ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.9em;padding:0 14px;border:0;background:none;cursor:pointer;color:rgba(223,243,246,.62);font-family:'Space Mono',monospace;font-size:10px;line-height:1;letter-spacing:.3em;text-transform:uppercase;border-radius:999px;transition:color .25s;}
   .ffl-hint:hover{color:#f1fbfc;}
   .ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-tint);box-shadow:0 0 10px var(--ffl-tint);}
+  /* wide stages: an intro on the left; the bottom hint only appears once the file is open */
+  .ffl-intro{display:none;}
+  .ffl-root.is-wide .ffl-intro{display:block;position:absolute;z-index:1;left:0;top:50%;transform:translateY(calc(-50% - 13px));width:min(var(--ffl-introw),400px);transition:opacity .35s ease,transform .45s ease;}
+  .ffl-intro .skills-label{margin:0 0 14px;}
+  .ffl-intro h3{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;}
+  .ffl-intro p:not(.skills-label){font-size:1rem;line-height:1.65;color:var(--ink-soft);margin:0 0 26px;max-width:34ch;}
+  .ffl-root.is-wide.ffl-open .ffl-intro{opacity:0;transform:translate(-24px,calc(-50% - 13px));pointer-events:none;}
+  .ffl-root.is-wide:not(.ffl-open) .ffl-hint{opacity:0;pointer-events:none;}
+  .ffl-root.is-wide .ffl-hint{transition:color .25s,opacity .35s;}
+  .process-wrap.is-wide > .skills-label{display:none;}
   @media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none;}.ffl-open .ffl-sheet:hover .ffl-in{transform:none;}}
 
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:110px;}
@@ -3225,7 +3235,9 @@ const PROCESS_STEPS = [
     // wide stages fit the open spread and the set-aside clip beside it; on phones the opened cover hangs off the left edge
     const fh = Math.max(120, Math.round(compact ? Math.min(areaH / 1.14, (W - g * 2) / 1.1 / ASPECT) : Math.min(areaH / 1.3, H * 0.66, (W / 2 - g) / 1.23 / ASPECT)));
     const fw = Math.round(fh * ASPECT);
-    const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 };
+    // wide stages: the closed folder sits right of centre, beside the intro, and glides to the middle as it opens
+    const shift = compact ? 0 : Math.min(W * 0.16, W / 2 - fw / 2 - 40);
+    const closed = { x: W / 2 + shift - fw / 2, y: cy - fh / 2 };
     const cols = compact ? 2 : Math.max(1, n);
     const rows = Math.ceil(Math.max(1, n) / cols);
     const gap = Math.max(12, Math.round(fw * 0.06));
@@ -3245,12 +3257,14 @@ const PROCESS_STEPS = [
     // binder clip: where its jaw sits on the folder edge, and where it comes to rest once pulled off
     const bcW = fw * (compact ? 0.24 : 0.27);
     const jaw = { x: closed.x + fw - (bcW * 8) / 120, y: closed.y + fh * 0.415 };
+    // where the clip lands is worked out from the centred folder, so it stays on the stage
+    const jaw0 = { x: jaw.x - shift, y: jaw.y };
     const hintTop = H - vp - HINT_H;
     const rest = compact
       ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
-      : { x: jaw.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 };
+      : { x: jaw0.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 };
     const via = compact ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 } : { x: jaw.x + (rest.x - jaw.x) * 0.85, y: jaw.y };
-    return { W, H, compact, vp, cy, fw, fh, closed, pw, ph, cards, bcW, jaw, rest, via };
+    return { W, H, compact, vp, cy, fw, fh, shift, closed, pw, ph, cards, bcW, jaw, rest, via };
   }
 
   const restState = open => {
@@ -3300,7 +3314,7 @@ const PROCESS_STEPS = [
     const cos = Math.cos((angle * Math.PI) / 180);
     // keep the whole folder centred as the cover unfolds to the left; on phones the back cover stays put
     const leftEdge = L.compact ? 0 : Math.min(0, SPINE * L.fw + (1 - SPINE) * L.fw * cos);
-    const bx = L.W / 2 - (leftEdge + L.fw) / 2;
+    const bx = L.W / 2 - (leftEdge + L.fw) / 2 + L.shift * (1 - clamp01(S.cover * 1.4));
     const by = L.closed.y;
     const prints = [];
     for(let i = 0; i < n; i++){
@@ -3324,6 +3338,12 @@ const PROCESS_STEPS = [
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   root.innerHTML = `
     <div class="ffl-glow" aria-hidden="true"></div>
+    <div class="ffl-intro">
+      <p class="skills-label mono">How I work</p>
+      <h3>From brief to <em class="lime">delivery</em>.</h3>
+      <p>Every project runs the same four steps, start to finish. Open the file to see how it goes.</p>
+      <button type="button" class="btn ffl-go">Open the process</button>
+    </div>
     <div class="ffl-rig" style="visibility:hidden">
       <div class="ffl-shell" role="button" tabindex="0" aria-label="Open how I work">
         <div class="ffl-back" aria-hidden="true"></div>
@@ -3389,6 +3409,9 @@ const PROCESS_STEPS = [
 
   function applyLayout(L){
     s.L = L;
+    root.classList.toggle('is-wide', !L.compact);
+    root.parentElement.classList.toggle('is-wide', !L.compact);
+    root.style.setProperty('--ffl-introw', Math.max(0, L.closed.x - 48).toFixed(0) + 'px');
     shell.style.width = L.fw + 'px'; shell.style.height = L.fh + 'px';
     tab.style.display = L.compact ? 'none' : '';
     sheets.forEach(el => { el.style.width = L.pw + 'px'; el.style.height = L.ph + 'px'; });
@@ -3489,6 +3512,7 @@ const PROCESS_STEPS = [
   shell.addEventListener('click', () => toggle());
   shell.addEventListener('keydown', e => { if(e.target === shell && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); toggle(); } });
   hint.addEventListener('click', () => toggle());
+  root.querySelector('.ffl-go').addEventListener('click', () => toggle(true));
   // clicks on an open sheet stay on the sheet (only the folder itself closes the file)
   sheets.forEach(el => el.addEventListener('click', e => { if(s.open) e.stopPropagation(); }));
   // Escape closes it, unless the project popup is the thing on top
